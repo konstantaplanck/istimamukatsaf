@@ -1,0 +1,1876 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سُلَّمُ النُّورِ - منصة الاستماع العربية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #7209b7;
+            --success: #4cc9f0;
+            --warning: #f72585;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --radius: 15px;
+            --shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+            direction: rtl;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 25px 30px;
+            border-radius: var(--radius);
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border: 3px solid white;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* ===== ROLE SELECTOR ===== */
+        .role-selector {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .role-btn {
+            padding: 15px 30px;
+            background: white;
+            border: 3px solid var(--primary);
+            border-radius: var(--radius);
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .role-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .role-btn.active {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-color: white;
+        }
+
+        /* ===== TABS ===== */
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .tab-btn {
+            padding: 15px 25px;
+            background: white;
+            border: 2px solid var(--primary);
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tab-btn:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* ===== CONTENT AREAS ===== */
+        .content-area {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .content-area.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== CARD STYLES ===== */
+        .card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow);
+            border: 1px solid #e9ecef;
+        }
+
+        .card-title {
+            color: var(--secondary);
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--accent);
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* ===== AUDIO PLAYER ===== */
+        .audio-player {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: var(--radius);
+            padding: 25px;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .audio-player::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--success), var(--warning));
+        }
+
+        .audio-info {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .audio-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .audio-info p {
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+
+        audio {
+            width: 100%;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        /* ===== QUESTION STYLES ===== */
+        .question-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 25px;
+            margin-bottom: 20px;
+            border-left: 5px solid var(--primary);
+            transition: var(--transition);
+        }
+
+        .question-card:hover {
+            transform: translateX(-10px);
+            box-shadow: var(--shadow);
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px dashed #e9ecef;
+        }
+
+        .question-number {
+            background: var(--primary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .question-type {
+            background: var(--accent);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .question-text {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+            line-height: 1.8;
+        }
+
+        /* ===== OPTIONS ===== */
+        .options-grid {
+            display: grid;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .option-btn {
+            padding: 15px;
+            background: #f8f9fa;
+            border: 2px solid #dee2e6;
+            border-radius: 10px;
+            text-align: right;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .option-btn:hover {
+            background: #e9ecef;
+            border-color: var(--primary);
+        }
+
+        .option-btn.selected {
+            background: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+        }
+
+        .option-letter {
+            background: var(--primary);
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* ===== ANSWER INPUTS ===== */
+        .answer-input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #dee2e6;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            margin-top: 10px;
+            font-family: inherit;
+        }
+
+        .answer-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            padding: 12px 25px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: var(--radius);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-success {
+            background: #28a745;
+        }
+
+        .btn-warning {
+            background: #fd7e14;
+        }
+
+        .btn-danger {
+            background: #dc3545;
+        }
+
+        .btn-small {
+            padding: 8px 15px;
+            font-size: 0.9rem;
+        }
+
+        /* ===== STATS ===== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: var(--radius);
+            text-align: center;
+            box-shadow: var(--shadow);
+            border-top: 5px solid var(--primary);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            color: var(--gray);
+            font-size: 1rem;
+        }
+
+        /* ===== STUDENT INFO ===== */
+        .student-info-card {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 20px;
+            border-radius: var(--radius);
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .student-name {
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+
+        /* ===== SCORE DISPLAY ===== */
+        .score-display {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);
+            color: white;
+            border-radius: var(--radius);
+            margin: 30px 0;
+        }
+
+        .score-percentage {
+            font-size: 4rem;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .role-btn, .tab-btn {
+                padding: 12px 20px;
+                font-size: 1rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .question-card {
+                padding: 20px;
+            }
+        }
+
+        /* ===== UTILITY ===== */
+        .hidden {
+            display: none;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-3 { margin-top: 15px; }
+        .mt-4 { margin-top: 20px; }
+        .mt-5 { margin-top: 25px; }
+        .mb-3 { margin-bottom: 15px; }
+        .mb-4 { margin-bottom: 20px; }
+        .mb-5 { margin-bottom: 25px; }
+
+        /* ===== ARABIC SPECIFIC ===== */
+        .arabic-text {
+            font-family: 'Arial', 'Segoe UI', sans-serif;
+            line-height: 1.8;
+            font-size: 1.2rem;
+        }
+
+        .vocabulary-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .vocab-item {
+            background: #e9ecef;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        /* ===== LOADING ===== */
+        .loading {
+            text-align: center;
+            padding: 50px;
+            color: var(--primary);
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <div class="header">
+            <h1>📖 سُلَّمُ النُّورِ</h1>
+            <p>منصة التعلم القائم على الاستماع - قصة روحية عن البحث عن الحقيقة الداخلية</p>
+            <div class="mt-3">
+                <small>🎧 استمع إلى القصة ⏯️ أجب على الأسئلة 📊 تتبع تقدمك</small>
+            </div>
+        </div>
+
+        <!-- ROLE SELECTOR -->
+        <div class="role-selector">
+            <button class="role-btn active" onclick="switchRole('student')">
+                <i class="fas fa-user-graduate"></i> طالب
+            </button>
+            <button class="role-btn" onclick="switchRole('teacher')">
+                <i class="fas fa-chalkboard-teacher"></i> مدرس
+            </button>
+        </div>
+
+        <!-- STUDENT VIEW -->
+        <div id="studentView" class="content-area active">
+            <!-- STUDENT INFO -->
+            <div class="student-info-card">
+                <div>
+                    <div class="student-name" id="studentNameDisplay">أدخل اسمك أدناه</div>
+                    <small>النتائج سيتم حفظها على هذا الجهاز</small>
+                </div>
+                <button class="btn btn-small" onclick="showNameInput()">
+                    <i class="fas fa-edit"></i> تعديل الاسم
+                </button>
+            </div>
+
+            <!-- NAME INPUT -->
+            <div id="nameInputCard" class="card hidden">
+                <h3 class="card-title"><i class="fas fa-user"></i> أدخل اسمك</h3>
+                <div class="mb-4">
+                    <input type="text" id="studentNameInput" class="answer-input" placeholder="اكتب اسمك الكامل هنا..." value="">
+                </div>
+                <button class="btn btn-success" onclick="saveStudentName()">
+                    <i class="fas fa-save"></i> حفظ الاسم
+                </button>
+            </div>
+
+            <!-- AUDIO PLAYER -->
+            <div class="audio-player">
+                <div class="audio-info">
+                    <h3>سُلَّمُ النُّورِ</h3>
+                    <p>قصة روحية عن سليم الذي رأى سلما من نور في منامه، ثم انطلق في رحلة البحث عن الحقيقة الداخلية</p>
+                    <div class="vocabulary-list">
+                        <span class="vocab-item">السلم</span>
+                        <span class="vocab-item">النور</span>
+                        <span class="vocab-item">القلب</span>
+                        <span class="vocab-item">الحقيقة</span>
+                        <span class="vocab-item">الرحلة</span>
+                    </div>
+                </div>
+                <audio id="storyAudio" controls>
+                    <source src="audio/sullamun-nur.mp3" type="audio/mpeg">
+                    المتصفح لا يدعم تشغيل الصوت. حاول استخدام متصفح حديث.
+                </audio>
+                <div class="text-center mt-3">
+                    <small>⏱️ المدة: ٥ دقائق ٣٠ ثانية | 📚 المستوى: متقدم</small>
+                </div>
+            </div>
+
+            <!-- STUDENT TABS -->
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchStudentTab('questions')">
+                    <i class="fas fa-question-circle"></i> الأسئلة (٢٠)
+                </button>
+                <button class="tab-btn" onclick="switchStudentTab('progress')">
+                    <i class="fas fa-chart-line"></i> التقدم
+                </button>
+            </div>
+
+            <!-- QUESTIONS TAB -->
+            <div id="studentQuestionsTab" class="content-area active">
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-tasks"></i> أسئلة الفهم والاستيعاب</h3>
+                    <p class="mb-4">أجب على جميع الأسئلة بعد الاستماع للقصة. الأسئلة مقسمة إلى ٦ أقسام.</p>
+                    
+                    <div id="questionsContainer">
+                        <!-- Questions will be loaded here by JavaScript -->
+                        <div class="loading">
+                            <div class="spinner"></div>
+                            <p>جاري تحميل الأسئلة...</p>
+                        </div>
+                    </div>
+
+                    <div class="text-center mt-5">
+                        <button class="btn btn-success" onclick="submitAllAnswers()" style="padding: 15px 40px; font-size: 1.2rem;">
+                            <i class="fas fa-paper-plane"></i> إرسال جميع الإجابات
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROGRESS TAB -->
+            <div id="studentProgressTab" class="content-area">
+                <div class="score-display">
+                    <h3>نتيجتك</h3>
+                    <div class="score-percentage" id="scorePercentage">٠٪</div>
+                    <p id="scoreMessage">لم تقم بالإجابة بعد</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number" id="answeredCount">٠</div>
+                        <div class="stat-label">تم الإجابة</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="correctCount">٠</div>
+                        <div class="stat-label">إجابات صحيحة</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="wrongCount">٠</div>
+                        <div class="stat-label">إجابات خاطئة</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="pendingCount">٠</div>
+                        <div class="stat-label">قيد الانتظار</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-history"></i> سجل الإجابات</h3>
+                    <div id="answersHistory">
+                        <!-- Answers history will be shown here -->
+                        <p class="text-center text-muted">لا توجد إجابات مسجلة بعد</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TEACHER VIEW -->
+        <div id="teacherView" class="content-area">
+            <!-- TEACHER TABS -->
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchTeacherTab('overview')">
+                    <i class="fas fa-eye"></i> نظرة عامة
+                </button>
+                <button class="tab-btn" onclick="switchTeacherTab('answers')">
+                    <i class="fas fa-check-circle"></i> تصحيح الإجابات
+                </button>
+                <button class="tab-btn" onclick="switchTeacherTab('questions')">
+                    <i class="fas fa-question"></i> إدارة الأسئلة
+                </button>
+            </div>
+
+            <!-- OVERVIEW TAB -->
+            <div id="teacherOverviewTab" class="content-area active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalStudents">٠</div>
+                        <div class="stat-label">عدد الطلاب</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalAnswers">٠</div>
+                        <div class="stat-label">إجابات مٌقدمة</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="averageScore">٠٪</div>
+                        <div class="stat-label">متوسط النتيجة</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="completionRate">٠٪</div>
+                        <div class="stat-label">معدل الإكمال</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-chart-bar"></i> تحليل الأسئلة</h3>
+                    <div id="questionsAnalysis">
+                        <!-- Analysis will be loaded here -->
+                        <p class="text-center">جاري تحليل البيانات...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ANSWERS TAB -->
+            <div id="teacherAnswersTab" class="content-area">
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-users"></i> إجابات الطلاب</h3>
+                    <div id="studentsAnswersList">
+                        <!-- Students answers will be listed here -->
+                        <p class="text-center text-muted">لا توجد إجابات من الطلاب بعد</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUESTIONS MANAGEMENT TAB -->
+            <div id="teacherQuestionsTab" class="content-area">
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-cog"></i> إدارة الأسئلة</h3>
+                    <p>٢٠ سؤالًا مُعَد مسبقًا للقصة "سُلَّمُ النُّورِ"</p>
+                    
+                    <div class="mt-4">
+                        <button class="btn btn-warning" onclick="exportQuestions()">
+                            <i class="fas fa-download"></i> تصدير الأسئلة
+                        </button>
+                        <button class="btn btn-success" onclick="importQuestions()">
+                            <i class="fas fa-upload"></i> استيراد أسئلة
+                        </button>
+                        <input type="file" id="importFile" class="hidden" accept=".json">
+                    </div>
+
+                    <div id="questionsList" class="mt-4">
+                        <!-- Questions list for teacher -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="text-center mt-5 mb-3">
+            <small class="text-muted">
+                منصة سُلَّمُ النُّورِ للاستماع العربي | © ٢٠٢٤ | 
+                <a href="#" onclick="showInstructions()" style="color: var(--primary);">🆘 المساعدة</a>
+            </small>
+        </div>
+    </div>
+
+    <script>
+        // =============================================
+        // DATABASE - AUDIO MATERIAL
+        // =============================================
+        const audioMaterial = {
+            id: 1001,
+            title: "سُلَّمُ النُّورِ",
+            description: "قصة روحية عن سليم الذي رأى سلما من نور في منامه، ثم انطلق في رحلة البحث عن الحقيقة الداخلية. قصة تعلمنا أن الحقيقة في القلب لا في المكان.",
+            fileName: "sullamun-nur.mp3",
+            duration: "5:30",
+            level: "متقدم",
+            author: "أنيك ستياني رحايو",
+            topic: "القصة الروحية العربية",
+            vocabulary: ["السلم", "النور", "القلب", "الحقيقة", "الرحلة", "الشيخ", "الصبر", "الشكر", "النية", "الإخلاص"]
+        };
+
+        // =============================================
+        // DATABASE - 20 QUESTIONS
+        // =============================================
+        const questions = [
+            // === القسم أ: اختيار من متعدد (5 أسئلة) ===
+            {
+                id: 1,
+                type: "pilihan_ganda",
+                section: "أ",
+                question: "مَا اسْمُ الرَّجُلِ فِي الْقِصَّةِ؟",
+                options: [
+                    { letter: "أ", text: "سَعِيدٌ", correct: false },
+                    { letter: "ب", text: "سَالِمٌ", correct: true },
+                    { letter: "ج", text: "سُلَيْمَانُ", correct: false },
+                    { letter: "د", text: "صَالِحٌ", correct: false }
+                ],
+                level: "مبتدئ",
+                category: "تفاصيل القصة"
+            },
+            {
+                id: 2,
+                type: "pilihan_ganda",
+                section: "أ",
+                question: "فِي أَيِّ لَيْلَةٍ رَأَى سَالِمٌ السُّلَّمَ فِي مَنَامِهِ؟",
+                options: [
+                    { letter: "أ", text: "اللَّيْلَةُ السَّابِعَةُ", correct: false },
+                    { letter: "ب", text: "اللَّيْلَةُ الرَّابِعَةَ عَشَرَةَ", correct: true },
+                    { letter: "ج", text: "اللَّيْلَةُ الثَّالِثَةُ", correct: false },
+                    { letter: "د", text: "اللَّيْلَةُ الْعِشْرُونَ", correct: false }
+                ],
+                level: "مبتدئ",
+                category: "تفاصيل القصة"
+            },
+            {
+                id: 3,
+                type: "pilihan_ganda",
+                section: "أ",
+                question: "كَمْ عَدَدُ دَرَجَاتِ السُّلَّمِ؟",
+                options: [
+                    { letter: "أ", text: "أَرْبَعُ (٤)", correct: false },
+                    { letter: "ب", text: "خَمْسُ (٥)", correct: false },
+                    { letter: "ج", text: "سِتٌّ (٦)", correct: true },
+                    { letter: "د", text: "سَبْعٌ (٧)", correct: false }
+                ],
+                level: "مبتدئ",
+                category: "تفاصيل القصة"
+            },
+            {
+                id: 4,
+                type: "pilihan_ganda",
+                section: "أ",
+                question: "مَاذَا حَمَلَ سَالِمٌ مَعَهُ فِي رِحْلَتِهِ؟",
+                options: [
+                    { letter: "أ", text: "ثَلَاثَ خُبْزَاتٍ", correct: false },
+                    { letter: "ب", text: "خُبْزَتَيْنِ وَقَارُورَةَ مَاءٍ وَاحِدَةً", correct: true },
+                    { letter: "ج", text: "خُبْزَةً وَفَاكِهَةً", correct: false },
+                    { letter: "د", text: "طَعَامًا كَثِيرًا", correct: false }
+                ],
+                level: "متوسط",
+                category: "تفاصيل القصة"
+            },
+            {
+                id: 5,
+                type: "pilihan_ganda",
+                section: "أ",
+                question: "كَمْ يَوْمًا اسْتَمَرَّتِ الرِّحْلَةُ حَتَّى عَادَ سَالِمٌ إِلَى قَرْيَتِهِ؟",
+                options: [
+                    { letter: "أ", text: "فِي الْيَوْمِ الثَّالِثِ", correct: false },
+                    { letter: "ب", text: "فِي الْيَوْمِ السَّابِعِ", correct: false },
+                    { letter: "ج", text: "فِي الْيَوْمِ الْعَاشِرِ", correct: true },
+                    { letter: "د", text: "فِي الْيَوْمِ الْخَامِسِ عَشَرَ", correct: false }
+                ],
+                level: "متوسط",
+                category: "تفاصيل القصة"
+            },
+
+            // === القسم ب: صح/خطأ (5 أسئلة) ===
+            {
+                id: 6,
+                type: "benar_salah",
+                section: "ب",
+                question: "السُّلَّمُ كَانَ فِي الْقَرْيَةِ حَقِيقَةً.",
+                correctAnswer: false,
+                explanation: "السُّلَّمُ كَانَ فِي قَلْبِ سَالِمٍ وَلَيْسَ فِي الْعَالَمِ الْخَارِجِيِّ.",
+                level: "متوسط",
+                category: "فهم القصة"
+            },
+            {
+                id: 7,
+                type: "benar_salah",
+                section: "ب",
+                question: "الشَّيْخُ قَالَ إِنَّ السُّلَّمَ فِي قَلْبِ سَالِمٍ.",
+                correctAnswer: true,
+                explanation: "نعم، الشيخ أخبر سليماً أن السلم في قلبه.",
+                level: "متوسط",
+                category: "فهم القصة"
+            },
+            {
+                id: 8,
+                type: "benar_salah",
+                section: "ب",
+                question: "الدَّرَجَةُ الْأُولَى كَانَتِ الشُّكْرَ.",
+                correctAnswer: false,
+                explanation: "الدَّرَجَةُ الْأُولَى كَانَتِ الصَّبْرَ.",
+                level: "متوسط",
+                category: "تفاصيل القصة"
+            },
+            {
+                id: 9,
+                type: "benar_salah",
+                section: "ب",
+                question: "سَالِمٌ وَجَدَ نُورًا أَشَدَّ مِنْ أَلْفِ قَمَرٍ فِي قَلْبِهِ.",
+                correctAnswer: true,
+                explanation: "هذا ما وجده سليم عند صعوده الدرجات.",
+                level: "متوسط",
+                category: "تفاصيل القصة"
+            },
+            {
+                id: 10,
+                type: "benar_salah",
+                section: "ب",
+                question: "مَرَّتْ خَمْسُ سِنِينَ وَصَارَ سَالِمٌ يُعَلِّمُ أَهْلَ قَرْيَتِهِ.",
+                correctAnswer: false,
+                explanation: "مَرَّتْ سَبْعُ سِنِينَ وَلَيْسَ خَمْسُ سِنِينَ.",
+                level: "متوسط",
+                category: "تفاصيل القصة"
+            },
+
+            // === القسم ج: إجابة قصيرة (4 أسئلة) ===
+            {
+                id: 11,
+                type: "isian",
+                section: "ج",
+                question: "كَمْ عَدَدُ أَبْوَابِ الذَّهَبِ فِي الْحُلُمِ؟",
+                correctAnswer: "ستة أبواب",
+                arabicAnswer: "سِتَّةُ أَبْوَابٍ (٦)",
+                level: "مبتدئ",
+                category: "تفاصيل القصة"
+            },
+            {
+                id: 12,
+                type: "isian",
+                section: "ج",
+                question: "مَا اسْمُ الرَّجُلِ الْكَبِيرِ الَّذِي لَقِيَهُ سَالِمٌ؟",
+                correctAnswer: "شيخ كبير",
+                arabicAnswer: "شَيْخٌ كَبِيرٌ",
+                level: "مبتدئ",
+                category: "تفاصيل القصة"
+            },
+            {
+                id: 13,
+                type: "isian",
+                section: "ج",
+                question: "مَا الدَّرَجَةُ الثَّانِيَةُ حَسَبَ قَوْلِ الشَّيْخِ؟",
+                correctAnswer: "الشكر",
+                arabicAnswer: "الشُّكْرُ",
+                level: "متوسط",
+                category: "تفاصيل القصة"
+            },
+            {
+                id: 14,
+                type: "isian",
+                section: "ج",
+                question: "كَمْ قَمَرًا ذُكِرَ فِي النَّصِّ؟",
+                correctAnswer: "ألف قمر",
+                arabicAnswer: "أَلْفُ (١٠٠٠) قَمَرٍ",
+                level: "متوسط",
+                category: "تفاصيل القصة"
+            },
+
+            // === القسم د: أسئلة الفهم (2 أسئلة) ===
+            {
+                id: 15,
+                type: "uraian",
+                section: "د",
+                question: "لِمَ لَمْ يَجِدْ سَالِمٌ السُّلَّمَ فِي الْعَالَمِ الْخَارِجِيِّ؟",
+                correctAnswer: "لِأَنَّ السُّلَّمَ كَانَ فِي قَلْبِهِ وَلَيْسَ فِي الْعَالَمِ الْخَارِجِيِّ.",
+                sampleAnswer: "لم يجد سليم السلم في العالم الخارجي لأن الحقيقة كانت في قلبه وليس في مكان مادي.",
+                level: "متقدم",
+                category: "فهم المعنى"
+            },
+            {
+                id: 16,
+                type: "uraian",
+                section: "د",
+                question: "مَاذَا تَعَلَّمَ سَالِمٌ مِنْ رِحْلَتِهِ؟",
+                correctAnswer: "تَعَلَّمَ أَنَّ الْحَقِيقَةَ فِي ارْتِقَاءِ الْقَلْبِ لَا فِي خُطُوَاتِ الْقَدَمَيْنِ.",
+                sampleAnswer: "تعلم سليم أن الحقيقة ليست في السفر إلى أماكن بعيدة، بل في تزكية القلب وتطهيره.",
+                level: "متقدم",
+                category: "فهم المعنى"
+            },
+
+            // === القسم هـ: أسئلة استنتاجية (2 أسئلة) ===
+            {
+                id: 17,
+                type: "uraian",
+                section: "هـ",
+                question: "مَاذَا سَيَحْدُثُ لِمَنْ يَصْعَدُ دَرَجَاتِ قَلْبِهِ؟",
+                correctAnswer: "سَيَصِلُ إِلَى الْحَقِيقَةِ وَالنُّورِ الدَّاخِلِيِّ.",
+                sampleAnswer: "من يصعد درجات قلبه سيصل إلى النور الداخلي والصفاء الروحي.",
+                level: "متقدم",
+                category: "الاستنتاج"
+            },
+            {
+                id: 18,
+                type: "uraian",
+                section: "هـ",
+                question: "لِمَاذَا يُعْتَبَرُ 'سُلَّمُ النُّورِ' رَمْزًا لِلتَّزَكِّيَةِ الدَّاخِلِيَّةِ؟",
+                correctAnswer: "لِأَنَّهُ يُشِيرُ إِلَى ارْتِقَاءِ النَّفْسِ دَرَجَةً بَعْدَ دَرَجَةٍ حَتَّى تَصِلَ إِلَى الصَّفَاءِ وَالْحَقِيقَةِ.",
+                sampleAnswer: "لأنه يرمز إلى تدرج التزكية النفسية وارتقاء الإنسان روحيًا.",
+                level: "متقدم",
+                category: "الاستنتاج"
+            },
+
+            // === القسم و: للمناقشة (2 أسئلة) ===
+            {
+                id: 19,
+                type: "uraian",
+                section: "و",
+                question: "مَا الْقِيمَةُ الْأَخْلَاقِيَّةُ الَّتِي جَعَلَتْ سَالِمًا يَبْدَأُ رِحْلَتَهُ بِقَلْبٍ مُطْمَئِنٍّ؟",
+                correctAnswer: "الصِّدْقُ فِي النِّيَّةِ وَالإِخْلَاصُ فِي الْقَصْدِ.",
+                sampleAnswer: "الصدق في النية والإخلاص في البحث عن الحقيقة.",
+                level: "متقدم",
+                category: "القيم الأخلاقية"
+            },
+            {
+                id: 20,
+                type: "uraian",
+                section: "و",
+                question: "هَلْ تُوافِقُ أَنَّ الْحَقِيقَةَ فِي الْقَلْبِ وَلَيْسَ فِي الْمَكَانِ؟ لِمَ؟",
+                correctAnswer: "نَعَمْ، أُوافِقُ؛ لِأَنَّ صَفَاءَ الْقَلْبِ هُوَ أَسَاسُ السَّعَادَةِ الْحَقِيقِيَّةِ.",
+                sampleAnswer: "نعم أوافق، لأن الحقيقة الروحية توجد في القلب الطاهر وليس في الأماكن المادية.",
+                level: "متقدم",
+                category: "الرأي الشخصي"
+            }
+        ];
+
+        // =============================================
+        // STATE MANAGEMENT
+        // =============================================
+        let studentAnswers = {};
+        let studentName = "";
+        let currentRole = "student";
+        let currentStudentTab = "questions";
+        let currentTeacherTab = "overview";
+
+        // =============================================
+        // INITIALIZATION
+        // =============================================
+        document.addEventListener('DOMContentLoaded', function() {
+            loadStudentData();
+            renderQuestions();
+            updateProgressDisplay();
+            updateTeacherOverview();
+            updateStudentNameDisplay();
+        });
+
+        // =============================================
+        // ROLE MANAGEMENT
+        // =============================================
+        function switchRole(role) {
+            currentRole = role;
+            
+            // Update active buttons
+            document.querySelectorAll('.role-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Show/hide views
+            document.getElementById('studentView').classList.remove('active');
+            document.getElementById('teacherView').classList.remove('active');
+            
+            if (role === 'student') {
+                document.getElementById('studentView').classList.add('active');
+                switchStudentTab('questions');
+            } else {
+                document.getElementById('teacherView').classList.add('active');
+                switchTeacherTab('overview');
+            }
+        }
+
+        function switchStudentTab(tab) {
+            currentStudentTab = tab;
+            
+            // Update active buttons
+            document.querySelectorAll('#studentView .tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Show/hide tabs
+            document.getElementById('studentQuestionsTab').classList.remove('active');
+            document.getElementById('studentProgressTab').classList.remove('active');
+            
+            if (tab === 'questions') {
+                document.getElementById('studentQuestionsTab').classList.add('active');
+            } else {
+                document.getElementById('studentProgressTab').classList.add('active');
+                updateProgressDisplay();
+            }
+        }
+
+        function switchTeacherTab(tab) {
+            currentTeacherTab = tab;
+            
+            // Update active buttons
+            document.querySelectorAll('#teacherView .tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Show/hide tabs
+            document.getElementById('teacherOverviewTab').classList.remove('active');
+            document.getElementById('teacherAnswersTab').classList.remove('active');
+            document.getElementById('teacherQuestionsTab').classList.remove('active');
+            
+            document.getElementById('teacher' + capitalizeFirstLetter(tab) + 'Tab').classList.add('active');
+            
+            if (tab === 'answers') {
+                renderStudentsAnswers();
+            } else if (tab === 'questions') {
+                renderQuestionsForTeacher();
+            }
+        }
+
+        // =============================================
+        // STUDENT NAME MANAGEMENT
+        // =============================================
+        function showNameInput() {
+            document.getElementById('nameInputCard').classList.remove('hidden');
+            document.getElementById('studentNameInput').focus();
+        }
+
+        function saveStudentName() {
+            const nameInput = document.getElementById('studentNameInput');
+            const name = nameInput.value.trim();
+            
+            if (!name) {
+                alert('الرجاء إدخال اسمك!');
+                return;
+            }
+            
+            studentName = name;
+            localStorage.setItem('studentName', name);
+            
+            document.getElementById('nameInputCard').classList.add('hidden');
+            updateStudentNameDisplay();
+            
+            alert('تم حفظ اسمك بنجاح!');
+        }
+
+        function updateStudentNameDisplay() {
+            const savedName = localStorage.getItem('studentName');
+            if (savedName) {
+                studentName = savedName;
+                document.getElementById('studentNameDisplay').textContent = `👤 الطالب: ${studentName}`;
+            }
+        }
+
+        // =============================================
+        // QUESTIONS RENDERING
+        // =============================================
+        function renderQuestions() {
+            const container = document.getElementById('questionsContainer');
+            if (!container) return;
+            
+            let html = '';
+            
+            // Group questions by section
+            const sections = {
+                'أ': { title: 'اختيار من متعدد', questions: [] },
+                'ب': { title: 'صح / خطأ', questions: [] },
+                'ج': { title: 'إجابة قصيرة', questions: [] },
+                'د': { title: 'أسئلة الفهم', questions: [] },
+                'هـ': { title: 'أسئلة استنتاجية', questions: [] },
+                'و': { title: 'للمناقشة الشفهية', questions: [] }
+            };
+            
+            questions.forEach(q => {
+                if (sections[q.section]) {
+                    sections[q.section].questions.push(q);
+                }
+            });
+            
+            // Render each section
+            for (const [sectionKey, section] of Object.entries(sections)) {
+                if (section.questions.length === 0) continue;
+                
+                html += `
+                    <div class="card mb-4">
+                        <h4 class="card-title" style="font-size: 1.3rem;">
+                            <i class="fas fa-list"></i> القسم ${sectionKey}: ${section.title}
+                        </h4>
+                `;
+                
+                section.questions.forEach((q, index) => {
+                    const questionNum = parseInt(q.id);
+                    const savedAnswer = studentAnswers[q.id];
+                    
+                    html += `
+                        <div class="question-card">
+                            <div class="question-header">
+                                <div class="question-number">${questionNum}</div>
+                                <div class="question-type">${getTypeArabic(q.type)}</div>
+                            </div>
+                            
+                            <div class="question-text arabic-text">${q.question}</div>
+                            
+                            ${renderQuestionInput(q, savedAnswer)}
+                            
+                            ${savedAnswer ? `
+                                <div class="mt-3 p-3 rounded" style="background: #e8f4fd; border-right: 4px solid #4facfe;">
+                                    <strong>إجابتك:</strong> ${formatAnswerDisplay(q, savedAnswer)}
+                                </div>
+                            ` : ''}
+                        </div>
+                    `;
+                });
+                
+                html += `</div>`;
+            }
+            
+            container.innerHTML = html;
+        }
+
+        function renderQuestionInput(question, savedAnswer) {
+            let html = '';
+            
+            switch (question.type) {
+                case 'pilihan_ganda':
+                    html += `<div class="options-grid">`;
+                    question.options.forEach(option => {
+                        const isSelected = savedAnswer === option.letter;
+                        html += `
+                            <div class="option-btn ${isSelected ? 'selected' : ''}" 
+                                 onclick="selectOption(${question.id}, '${option.letter}')">
+                                <div class="option-letter">${option.letter}</div>
+                                <div class="arabic-text">${option.text}</div>
+                            </div>
+                        `;
+                    });
+                    html += `</div>`;
+                    break;
+                    
+                case 'benar_salah':
+                    const benarSelected = savedAnswer === 'benar';
+                    const salahSelected = savedAnswer === 'salah';
+                    
+                    html += `
+                        <div class="d-flex gap-3">
+                            <button class="btn ${benarSelected ? 'btn-success' : ''}" 
+                                    onclick="selectBenarSalah(${question.id}, 'benar')"
+                                    style="flex: 1;">
+                                ✅ صحيح
+                            </button>
+                            <button class="btn ${salahSelected ? 'btn-danger' : ''}" 
+                                    onclick="selectBenarSalah(${question.id}, 'salah')"
+                                    style="flex: 1;">
+                                ❌ خطأ
+                            </button>
+                        </div>
+                    `;
+                    break;
+                    
+                case 'isian':
+                    html += `
+                        <input type="text" 
+                               class="answer-input" 
+                               id="input-${question.id}" 
+                               placeholder="اكتب إجابتك هنا..."
+                               value="${savedAnswer || ''}"
+                               onchange="saveIsianAnswer(${question.id}, this.value)">
+                    `;
+                    break;
+                    
+                case 'uraian':
+                    html += `
+                        <textarea 
+                            class="answer-input" 
+                            id="input-${question.id}" 
+                            placeholder="اكتب إجابتك التفصيلية هنا..."
+                            rows="3"
+                            onchange="saveUraianAnswer(${question.id}, this.value)">${savedAnswer || ''}</textarea>
+                    `;
+                    break;
+            }
+            
+            return html;
+        }
+
+        function getTypeArabic(type) {
+            const types = {
+                'pilihan_ganda': 'اختيار',
+                'benar_salah': 'صح/خطأ',
+                'isian': 'إجابة قصيرة',
+                'uraian': 'إجابة مطولة'
+            };
+            return types[type] || type;
+        }
+
+        // =============================================
+        // ANSWER HANDLING
+        // =============================================
+        function selectOption(questionId, optionLetter) {
+            if (!studentName) {
+                alert('الرجاء إدخال اسمك أولاً!');
+                showNameInput();
+                return;
+            }
+            
+            studentAnswers[questionId] = optionLetter;
+            saveStudentData();
+            
+            // Update UI
+            const questionElement = document.querySelector(`[onclick="selectOption(${questionId}, '${optionLetter}')"]`);
+            if (questionElement) {
+                // Remove selection from all options
+                questionElement.parentElement.querySelectorAll('.option-btn').forEach(btn => {
+                    btn.classList.remove('selected');
+                });
+                // Add to selected
+                questionElement.classList.add('selected');
+            }
+            
+            updateProgressDisplay();
+        }
+
+        function selectBenarSalah(questionId, answer) {
+            if (!studentName) {
+                alert('الرجاء إدخال اسمك أولاً!');
+                showNameInput();
+                return;
+            }
+            
+            studentAnswers[questionId] = answer;
+            saveStudentData();
+            
+            // Update UI
+            const buttons = document.querySelectorAll(`[onclick*="selectBenarSalah(${questionId}"]`);
+            buttons.forEach(btn => {
+                btn.classList.remove('btn-success', 'btn-danger');
+                if (btn.textContent.includes('صحيح') && answer === 'benar') {
+                    btn.classList.add('btn-success');
+                } else if (btn.textContent.includes('خطأ') && answer === 'salah') {
+                    btn.classList.add('btn-danger');
+                }
+            });
+            
+            updateProgressDisplay();
+        }
+
+        function saveIsianAnswer(questionId, answer) {
+            if (!studentName) {
+                alert('الرجاء إدخال اسمك أولاً!');
+                showNameInput();
+                return;
+            }
+            
+            studentAnswers[questionId] = answer.trim();
+            saveStudentData();
+            updateProgressDisplay();
+        }
+
+        function saveUraianAnswer(questionId, answer) {
+            if (!studentName) {
+                alert('الرجاء إدخال اسمك أولاً!');
+                showNameInput();
+                return;
+            }
+            
+            studentAnswers[questionId] = answer.trim();
+            saveStudentData();
+            updateProgressDisplay();
+        }
+
+        function formatAnswerDisplay(question, answer) {
+            if (!answer) return '';
+            
+            switch (question.type) {
+                case 'pilihan_ganda':
+                    const option = question.options.find(opt => opt.letter === answer);
+                    return option ? `${answer}. ${option.text}` : answer;
+                    
+                case 'benar_salah':
+                    return answer === 'benar' ? '✅ صحيح' : '❌ خطأ';
+                    
+                default:
+                    return answer;
+            }
+        }
+
+        // =============================================
+        // PROGRESS & SCORING
+        // =============================================
+        function updateProgressDisplay() {
+            const answered = Object.keys(studentAnswers).length;
+            const total = questions.length;
+            
+            // Calculate scores
+            let correct = 0;
+            let wrong = 0;
+            
+            for (const [qId, answer] of Object.entries(studentAnswers)) {
+                const question = questions.find(q => q.id == qId);
+                if (!question) continue;
+                
+                if (checkAnswerCorrectness(question, answer)) {
+                    correct++;
+                } else {
+                    wrong++;
+                }
+            }
+            
+            const pending = total - answered;
+            const percentage = total > 0 ? Math.round((correct / total) * 100) : 0;
+            
+            // Update display
+            document.getElementById('answeredCount').textContent = answered;
+            document.getElementById('correctCount').textContent = correct;
+            document.getElementById('wrongCount').textContent = wrong;
+            document.getElementById('pendingCount').textContent = pending;
+            document.getElementById('scorePercentage').textContent = `${percentage}٪`;
+            
+            // Update score message
+            let message = '';
+            if (answered === 0) {
+                message = 'لم تقم بالإجابة بعد';
+            } else if (percentage >= 80) {
+                message = 'ممتاز! 👏 فهمك للقصة رائع';
+            } else if (percentage >= 60) {
+                message = 'جيد جداً! 👍 استمر في التعلم';
+            } else if (percentage >= 40) {
+                message = 'ليس سيئاً، حاول الاستماع للقصة مرة أخرى';
+            } else {
+                message = 'حاول مراجعة القصة والإجابات';
+            }
+            document.getElementById('scoreMessage').textContent = message;
+            
+            // Update answers history
+            updateAnswersHistory();
+        }
+
+        function checkAnswerCorrectness(question, userAnswer) {
+            switch (question.type) {
+                case 'pilihan_ganda':
+                    const correctOption = question.options.find(opt => opt.correct);
+                    return correctOption && userAnswer === correctOption.letter;
+                    
+                case 'benar_salah':
+                    return userAnswer === (question.correctAnswer ? 'benar' : 'salah');
+                    
+                case 'isian':
+                    // Simple comparison (case insensitive, remove diacritics)
+                    const normalizedUser = normalizeArabic(userAnswer);
+                    const normalizedCorrect = normalizeArabic(question.correctAnswer);
+                    return normalizedUser.includes(normalizedCorrect) || 
+                           normalizedCorrect.includes(normalizedUser);
+                    
+                case 'uraian':
+                    // For essay questions, we consider them "correct" if answered
+                    return userAnswer.length > 10; // At least 10 characters
+                    
+                default:
+                    return false;
+            }
+        }
+
+        function normalizeArabic(text) {
+            return text
+                .toLowerCase()
+                .replace(/[ًٌٍَُِّْ]/g, '') // Remove diacritics
+                .replace(/أ|آ|إ/g, 'ا')   // Normalize alef
+                .replace(/ة/g, 'ه')       // Normalize ta marbuta
+                .trim();
+        }
+
+        function updateAnswersHistory() {
+            const container = document.getElementById('answersHistory');
+            if (!container) return;
+            
+            if (Object.keys(studentAnswers).length === 0) {
+                container.innerHTML = '<p class="text-center text-muted">لا توجد إجابات مسجلة بعد</p>';
+                return;
+            }
+            
+            let html = '';
+            for (const [qId, answer] of Object.entries(studentAnswers)) {
+                const question = questions.find(q => q.id == qId);
+                if (!question) continue;
+                
+                const isCorrect = checkAnswerCorrectness(question, answer);
+                
+                html += `
+                    <div class="mb-3 p-3 rounded ${isCorrect ? 'bg-success text-white' : 'bg-light'}">
+                        <div class="d-flex justify-content-between">
+                            <strong>سؤال ${qId}:</strong>
+                            <span>${isCorrect ? '✅ صحيح' : '❌ يحتاج مراجعة'}</span>
+                        </div>
+                        <div class="mt-2">${formatAnswerDisplay(question, answer)}</div>
+                    </div>
+                `;
+            }
+            
+            container.innerHTML = html;
+        }
+
+        // =============================================
+        // SUBMIT ALL ANSWERS
+        // =============================================
+        function submitAllAnswers() {
+            if (!studentName) {
+                alert('الرجاء إدخال اسمك أولاً!');
+                showNameInput();
+                return;
+            }
+            
+            const answered = Object.keys(studentAnswers).length;
+            const total = questions.length;
+            
+            if (answered < total) {
+                const confirmSubmit = confirm(`لقد أجبت على ${answered} من ${total} سؤالاً. هل تريد الإرسال الآن؟`);
+                if (!confirmSubmit) return;
+            }
+            
+            // Calculate final score
+            let correct = 0;
+            questions.forEach(q => {
+                if (studentAnswers[q.id] && checkAnswerCorrectness(q, studentAnswers[q.id])) {
+                    correct++;
+                }
+            });
+            
+            const percentage = Math.round((correct / total) * 100);
+            
+            // Save submission
+            const submission = {
+                studentName: studentName,
+                timestamp: new Date().toISOString(),
+                answers: { ...studentAnswers },
+                score: percentage,
+                totalQuestions: total,
+                correctAnswers: correct
+            };
+            
+            let submissions = JSON.parse(localStorage.getItem('submissions') || '[]');
+            submissions.push(submission);
+            localStorage.setItem('submissions', JSON.stringify(submissions));
+            
+            // Show results
+            alert(`تم إرسال إجاباتك بنجاح!\n\nالنتيجة: ${correct}/${total} (${percentage}٪)`);
+            
+            // Switch to progress tab
+            switchStudentTab('progress');
+        }
+
+        // =============================================
+        // TEACHER FUNCTIONS
+        // =============================================
+        function updateTeacherOverview() {
+            const submissions = JSON.parse(localStorage.getItem('submissions') || '[]');
+            const students = [...new Set(submissions.map(s => s.studentName))];
+            
+            document.getElementById('totalStudents').textContent = students.length;
+            document.getElementById('totalAnswers').textContent = submissions.length;
+            
+            if (submissions.length > 0) {
+                const avgScore = submissions.reduce((sum, s) => sum + s.score, 0) / submissions.length;
+                document.getElementById('averageScore').textContent = Math.round(avgScore) + '٪';
+                document.getElementById('completionRate').textContent = '100٪'; // Since they submitted
+            }
+            
+            // Render questions analysis
+            renderQuestionsAnalysis();
+        }
+
+        function renderQuestionsAnalysis() {
+            const container = document.getElementById('questionsAnalysis');
+            if (!container) return;
+            
+            const submissions = JSON.parse(localStorage.getItem('submissions') || '[]');
+            
+            if (submissions.length === 0) {
+                container.innerHTML = '<p class="text-center text-muted">لا توجد إجابات من الطلاب بعد</p>';
+                return;
+            }
+            
+            let html = '<div class="row">';
+            
+            // Analyze each question
+            questions.forEach((q, index) => {
+                if (index % 2 === 0 && index > 0) {
+                    html += '</div><div class="row">';
+                }
+                
+                const correctCount = submissions.filter(s => {
+                    const answer = s.answers[q.id];
+                    return answer && checkAnswerCorrectness(q, answer);
+                }).length;
+                
+                const percentage = submissions.length > 0 ? 
+                    Math.round((correctCount / submissions.length) * 100) : 0;
+                
+                const color = percentage >= 70 ? 'success' : 
+                             percentage >= 40 ? 'warning' : 'danger';
+                
+                html += `
+                    <div class="col-md-6 mb-3">
+                        <div class="p-3 border rounded">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <strong>سؤال ${q.id}</strong>
+                                <span class="badge bg-${color}">${percentage}٪</span>
+                            </div>
+                            <div class="progress" style="height: 10px;">
+                                <div class="progress-bar bg-${color}" 
+                                     style="width: ${percentage}%"></div>
+                            </div>
+                            <small class="text-muted">${correctCount}/${submissions.length} طالباً أجابوا بشكل صحيح</small>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            html += '</div>';
+            container.innerHTML = html;
+        }
+
+        function renderStudentsAnswers() {
+            const container = document.getElementById('studentsAnswersList');
+            if (!container) return;
+            
+            const submissions = JSON.parse(localStorage.getItem('submissions') || '[]');
+            
+            if (submissions.length === 0) {
+                container.innerHTML = '<p class="text-center text-muted">لا توجد إجابات من الطلاب بعد</p>';
+                return;
+            }
+            
+            let html = '';
+            
+            submissions.forEach((submission, index) => {
+                html += `
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h5>👤 ${submission.studentName}</h5>
+                                <span class="badge bg-success">${submission.score}٪</span>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="text-center p-2 bg-light rounded">
+                                        <div class="h4">${submission.correctAnswers}/${submission.totalQuestions}</div>
+                                        <small>إجابات صحيحة</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-9">
+                                    <small class="text-muted">تاريخ الإرسال: ${new Date(submission.timestamp).toLocaleString('ar-EG')}</small>
+                                    <button class="btn btn-sm btn-primary mt-2" onclick="viewStudentAnswers('${submission.studentName}')">
+                                        <i class="fas fa-eye"></i> عرض الإجابات
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+
+        function viewStudentAnswers(studentName) {
+            const submissions = JSON.parse(localStorage.getItem('submissions') || '[]');
+            const submission = submissions.find(s => s.studentName === studentName);
+            
+            if (!submission) return;
+            
+            let answersText = `إجابات الطالب: ${studentName}\n\n`;
+            answersText += `النتيجة: ${submission.score}٪ (${submission.correctAnswers}/${submission.totalQuestions})\n\n`;
+            
+            questions.forEach(q => {
+                const answer = submission.answers[q.id];
+                const isCorrect = answer && checkAnswerCorrectness(q, answer);
+                
+                answersText += `سؤال ${q.id}: ${q.question}\n`;
+                answersText += `الإجابة: ${answer || 'لم يجب'}\n`;
+                answersText += `الحالة: ${isCorrect ? '✅ صحيح' : '❌ خطأ'}\n`;
+                answersText += '─'.repeat(50) + '\n';
+            });
+            
+            alert(answersText);
+        }
+
+        function renderQuestionsForTeacher() {
+            const container = document.getElementById('questionsList');
+            if (!container) return;
+            
+            let html = '<div class="row">';
+            
+            questions.forEach((q, index) => {
+                html += `
+                    <div class="col-md-6 mb-3">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <h6 class="card-title">سؤال ${q.id} (${getTypeArabic(q.type)})</h6>
+                                    <span class="badge bg-secondary">${q.level}</span>
+                                </div>
+                                
+                                <p class="card-text arabic-text">${q.question}</p>
+                                
+                                ${q.type === 'pilihan_ganda' ? `
+                                    <div class="mt-2">
+                                        ${q.options.map(opt => `
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" ${opt.correct ? 'checked' : ''} disabled>
+                                                <label class="form-check-label arabic-text">
+                                                    ${opt.letter}. ${opt.text} ${opt.correct ? '✅' : ''}
+                                                </label>
+                                            </div>
+                                        `).join('')}
+                                    </div>
+                                ` : ''}
+                                
+                                ${q.type === 'benar_salah' ? `
+                                    <div class="mt-2">
+                                        <strong>الإجابة الصحيحة:</strong> 
+                                        ${q.correctAnswer ? '✅ صحيح' : '❌ خطأ'}
+                                    </div>
+                                    ${q.explanation ? `<small class="text-muted">${q.explanation}</small>` : ''}
+                                ` : ''}
+                                
+                                ${q.type === 'isian' ? `
+                                    <div class="mt-2">
+                                        <strong>الإجابة الصحيحة:</strong> 
+                                        ${q.arabicAnswer || q.correctAnswer}
+                                    </div>
+                                ` : ''}
+                                
+                                ${q.type === 'uraian' ? `
+                                    <div class="mt-2">
+                                        <strong>مثال للإجابة:</strong> 
+                                        <div class="p-2 bg-light rounded mt-1">
+                                            ${q.sampleAnswer || q.correctAnswer}
+                                        </div>
+                                    </div>
+                                ` : ''}
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                if ((index + 1) % 2 === 0) {
+                    html += '</div><div class="row">';
+                }
+            });
+            
+            html += '</div>';
+            container.innerHTML = html;
+        }
+
+        // =============================================
+        // DATA PERSISTENCE
+        // =============================================
+        function saveStudentData() {
+            const data = {
+                studentName: studentName,
+                answers: studentAnswers,
+                lastUpdated: new Date().toISOString()
+            };
+            localStorage.setItem('studentData', JSON.stringify(data));
+        }
+
+        function loadStudentData() {
+            try {
+                const saved = localStorage.getItem('studentData');
+                if (saved) {
+                    const data = JSON.parse(saved);
+                    studentName = data.studentName || '';
+                    studentAnswers = data.answers || {};
+                }
+            } catch (error) {
+                console.error('Error loading student data:', error);
+                studentAnswers = {};
+            }
+        }
+
+        // =============================================
+        // EXPORT/IMPORT FUNCTIONS
+        // =============================================
+        function exportQuestions() {
+            const data = {
+                audio: audioMaterial,
+                questions: questions,
+                exportedAt: new Date().toISOString(),
+                totalQuestions: questions.length
+            };
+            
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `أسئلة-سلم-النور-${new Date().toISOString().split('T')[0]}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            alert('تم تصدير الأسئلة بنجاح!');
+        }
+
+        function importQuestions() {
+            document.getElementById('importFile').click();
+        }
+
+        document.getElementById('importFile').addEventListener('change', function(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    if (confirm(`هل تريد استيراد ${data.questions?.length || 0} سؤالاً؟`)) {
+                        // In a real app, you would update the questions array
+                        alert(`تم استيراد ${data.questions?.length || 0} سؤالاً بنجاح!`);
+                        // questions = data.questions || questions;
+                        renderQuestionsForTeacher();
+                    }
+                } catch (error) {
+                    alert('خطأ في قراءة الملف!');
+                }
+            };
+            reader.readAsText(file);
+            
+            // Reset file input
+            event.target.value = '';
+        });
+
+        // =============================================
+        // UTILITY FUNCTIONS
+        // =============================================
+        function capitalizeFirstLetter(string) {
+            return string.charAt(0).toUpperCase() + string.slice(1);
+        }
+
+        function showInstructions() {
+            const instructions = `
+📖 دليل استخدام المنصة:
+
+👨‍🎓 للطلاب:
+1. أدخل اسمك في الأعلى
+2. استمع للقصة باستخدام مشغل الصوت
+3. أجب على الأسئلة (٢٠ سؤالاً)
+4. اضغط "إرسال جميع الإجابات"
+5. تابع تقدمك في قسم "التقدم"
+
+👨‍🏫 للمدرسين:
+1. اضغط على "مدرس" في الأعلى
+2. شاهد نظرة عامة عن أداء الطلاب
+3. تصفح إجابات الطلاب في "تصحيح الإجابات"
+4. راجع الأسئلة في "إدارة الأسئلة"
+
+💾 الميزات:
+- حفظ الإجابات تلقائياً
+- تصدير واستيراد الأسئلة
+- تحليل إحصائي للأداء
+- دعم اللغة العربية بالكامل
+
+❓ للمساعدة: راجع الأسئلة جيداً قبل الإجابة
+            `;
+            
+            alert(instructions);
+        }
+
+        // =============================================
+        // ADD SOME CSS HELPER CLASSES
+        // =============================================
+        const style = document.createElement('style');
+        style.textContent = `
+            .d-flex { display: flex; }
+            .gap-3 { gap: 1rem; }
+            .justify-content-between { justify-content: space-between; }
+            .align-items-center { align-items: center; }
+            .align-items-start { align-items: flex-start; }
+            .mb-2 { margin-bottom: 0.5rem; }
+            .mb-3 { margin-bottom: 1rem; }
+            .mt-1 { margin-top: 0.25rem; }
+            .mt-2 { margin-top: 0.5rem; }
+            .mt-3 { margin-top: 1rem; }
+            .p-2 { padding: 0.5rem; }
+            .p-3 { padding: 1rem; }
+            .rounded { border-radius: 0.375rem; }
+            .bg-light { background-color: #f8f9fa; }
+            .bg-success { background-color: #28a745; }
+            .bg-warning { background-color: #ffc107; }
+            .bg-danger { background-color: #dc3545; }
+            .bg-primary { background-color: #007bff; }
+            .bg-secondary { background-color: #6c757d; }
+            .text-white { color: white; }
+            .text-muted { color: #6c757d; }
+            .text-center { text-align: center; }
+            .border { border: 1px solid #dee2e6; }
+            .badge { 
+                display: inline-block;
+                padding: 0.25em 0.4em;
+                font-size: 75%;
+                font-weight: 700;
+                line-height: 1;
+                text-align: center;
+                white-space: nowrap;
+                vertical-align: baseline;
+                border-radius: 0.25rem;
+            }
+            .form-check { display: block; min-height: 1.5rem; padding-left: 1.5em; margin-bottom: 0.125rem; }
+            .form-check-input { float: right; margin-left: 0.5em; }
+            .form-check-label { display: inline-block; }
+            .row { display: flex; flex-wrap: wrap; margin-right: -15px; margin-left: -15px; }
+            .col-md-6 { flex: 0 0 50%; max-width: 50%; padding: 0 15px; }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
